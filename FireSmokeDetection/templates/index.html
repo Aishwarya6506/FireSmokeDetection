@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fire & Smoke Alarm Dashboard</title>
+
+
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+
+<body>
+
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<i class="fa-solid fa-fire"></i>
+
+<h2>Fire Alarm</h2>
+
+</div>
+
+
+<ul>
+
+<li class="active">
+<i class="fa fa-home"></i>
+Dashboard
+</li>
+
+
+<li>
+<i class="fa fa-chart-line"></i>
+Analytics
+</li>
+
+
+<li>
+<i class="fa fa-clock"></i>
+History
+</li>
+
+
+<li>
+<i class="fa fa-gear"></i>
+Settings
+</li>
+
+
+</ul>
+
+</div>
+
+
+
+
+<!-- Main -->
+
+<div class="main">
+
+
+<div class="topbar">
+
+<h1>
+🔥 Fire & Smoke Alarm Dashboard
+</h1>
+
+
+<div id="datetime">
+Loading...
+</div>
+
+
+</div>
+
+
+
+
+<!-- Sensor Cards -->
+
+<div class="cards">
+
+
+<div class="card">
+
+<h3>🌡 Temperature</h3>
+
+<div class="gauge">
+
+<div class="circle" id="tempGauge">
+
+0
+
+</div>
+
+</div>
+
+<p id="tempValue">
+0 °C
+</p>
+
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>💨 Smoke</h3>
+
+<div class="circle" id="smokeGauge">
+
+0
+
+</div>
+
+<p id="smokeValue">
+0
+</p>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h3>⛽ Gas</h3>
+
+<div class="circle" id="gasGauge">
+
+0
+
+</div>
+
+<p id="gasValue">
+0
+</p>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h3>☁ CO Level</h3>
+
+<div class="circle" id="coGauge">
+
+0
+
+</div>
+
+<p id="coValue">
+0
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- Prediction -->
+
+
+<div class="prediction-panel">
+
+
+<h2>
+Prediction Result
+</h2>
+
+
+
+<div class="form-grid">
+
+
+<input id="temperature"
+type="number"
+placeholder="Temperature °C">
+
+
+<input id="smoke"
+type="number"
+placeholder="Smoke Value">
+
+
+<input id="gas"
+type="number"
+placeholder="Gas Value">
+
+
+<input id="co"
+type="number"
+placeholder="CO Level">
+
+
+</div>
+
+
+
+<button onclick="predictFire()">
+
+Predict Now
+
+</button>
+
+
+
+<div class="prediction">
+
+<h1 id="prediction">
+
+Waiting...
+
+</h1>
+
+
+<h3 id="confidence">
+
+Confidence : 0%
+
+</h3>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- Chart + Alarm -->
+
+
+<div class="middle">
+
+
+<div class="chart-box">
+
+
+<h2>
+📈 Live Sensor Trend
+</h2>
+
+
+<canvas id="sensorChart"></canvas>
+
+
+</div>
+
+
+
+
+
+
+<div class="alarm-box">
+
+
+<h2>
+🚨 Alarm Status
+</h2>
+
+
+<div id="alarmStatus">
+
+SYSTEM SAFE
+
+</div>
+
+
+<button id="stopAlarm">
+
+Stop Alarm
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- History -->
+
+
+<div class="history">
+
+
+<h2>
+Prediction History
+</h2>
+
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Time</th>
+<th>Temperature</th>
+<th>Smoke</th>
+<th>Gas</th>
+<th>CO</th>
+<th>Status</th>
+<th>Confidence</th>
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="historyTable">
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+<footer>
+
+Developed using Flask + Machine Learning
+
+</footer>
+
+
+
+
+<audio id="alarmAudio">
+
+<source src="{{ url_for('static',filename='alarm.mp3') }}">
+
+</audio>
+
+
+
+
+
+<script src="{{ url_for('static',filename='script.js') }}"></script>
+
+
+</body>
+
+</html>
